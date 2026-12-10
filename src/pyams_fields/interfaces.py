@@ -70,12 +70,12 @@ class IFormField(IContained, IAttributeAnnotatable):
 
     required = Bool(title=_("Required?"),
                     description=_("Select 'yes' to set field as mandatory"),
-                    required=True,
+                    required=False,
                     default=False)
 
     visible = Bool(title=_("Visible?"),
                    description=_("Select 'no' to hide given field..."),
-                   required=True,
+                   required=False,
                    default=True)
 
 
@@ -123,7 +123,7 @@ class ICaptchaManagerInfo(Interface):
 
     use_captcha = Bool(title=_("Use captcha"),
                        description=_("Use captcha to check form submission"),
-                       required=True,
+                       required=False,
                        default=False)
 
     default_captcha_client_key = TextLine(title=_("Default client key"),
@@ -143,7 +143,7 @@ class ICaptchaManagerInfo(Interface):
     use_proxy = Bool(title=_("Use proxy server?"),
                      description=_("If a proxy server is required to access recaptcha services, "
                                    "please set them here"),
-                     required=True,
+                     required=False,
                      default=False)
 
     proxy_proto = Choice(title=_("Protocol"),
@@ -195,7 +195,7 @@ class ICaptchaInfo(Interface):
     override_captcha = Bool(title=_("Override default captcha settings"),
                             description=_("Select this option to define custom captcha keys "
                                           "for this form"),
-                            required=True,
+                            required=False,
                             default=False)
 
     captcha_client_key = TextLine(title=_("Client key"),
@@ -231,7 +231,7 @@ class IRGPDInfo(Interface):
                                       "above form's submit button; form can't be submitted as "
                                       "long as the associated checkbox will not be checked "
                                       "explicitly by the user"),
-                        required=True,
+                        required=False,
                         default=False)
 
     rgpd_warning = I18nTextField(title=_("RGPD consent text"),

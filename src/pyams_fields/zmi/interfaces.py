@@ -16,12 +16,17 @@
 
 from zope.interface import Interface
 
+from pyams_table.interfaces import ITable
 
 __docformat__ = 'restructuredtext'
 
 
-class IFormFieldsTable(Interface):
+class IFormFieldsTable(ITable):
     """Form fields table marker interface"""
+
+
+class IFormFieldsView(Interface):
+    """Form fields view marker interface"""
 
 
 class IFormFieldAddForm(Interface):

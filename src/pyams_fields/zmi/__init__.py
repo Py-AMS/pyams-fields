@@ -19,7 +19,7 @@ from zope.copy import copy
 from zope.interface import Interface, Invalid, implementer
 
 from pyams_fields.interfaces import IFormField, IFormFieldContainer, IFormFieldContainerTarget
-from pyams_fields.zmi.interfaces import IFormFieldAddForm, IFormFieldsTable
+from pyams_fields.zmi.interfaces import IFormFieldAddForm, IFormFieldsTable, IFormFieldsView
 from pyams_form.ajax import ajax_form_config
 from pyams_form.field import Fields
 from pyams_form.interfaces import DISPLAY_MODE
@@ -35,8 +35,7 @@ from pyams_utils.adapter import ContextRequestViewAdapter, adapter_config, query
 from pyams_utils.traversing import get_parent
 from pyams_viewlet.viewlet import viewlet_config
 from pyams_zmi.form import AdminModalAddForm, AdminModalEditForm
-from pyams_zmi.helper.event import get_json_table_row_add_callback, \
-    get_json_table_row_refresh_callback
+from pyams_zmi.helper.event import get_json_table_row_add_event, get_json_table_row_refresh_event
 from pyams_zmi.interfaces import IAdminLayer, IObjectHint, IObjectIcon, IObjectLabel
 from pyams_zmi.interfaces.form import IFormTitle
 from pyams_zmi.interfaces.table import ITableElementEditor
@@ -50,7 +49,7 @@ from pyams_fields import _
 
 
 @viewlet_config(name='add-form-field.action',
-                context=IFormFieldContainerTarget, layer=IAdminLayer, view=IFormFieldsTable,
+                context=IFormFieldContainerTarget, layer=IAdminLayer, view=IFormFieldsView,
                 manager=IToolbarViewletManager, weight=20)
 class FormFieldAddAction(ContextAddAction):
     """Form field add action"""
@@ -117,9 +116,9 @@ class FormFieldAddFormRenderer(ContextRequestViewAdapter):
             return None
         return {
             'status': 'success',
-            'callbacks': [
-                get_json_table_row_add_callback(self.context, self.request,
-                                                IFormFieldsTable, changes)
+            '@myams.events': [
+                get_json_table_row_add_event(self.context, self.request,
+                                             IFormFieldsTable, changes)
             ]
         }
 
@@ -196,10 +195,11 @@ class FormFieldEditFormRenderer(ContextRequestViewAdapter):
             return None
         target = get_parent(self.context, IFormFieldContainerTarget)
         return {
-            'status': self.view.success_message,
-            'callbacks': [
-                get_json_table_row_refresh_callback(target, self.request,
-                                                    IFormFieldsTable, self.context)
+            'status': 'success',
+            '@myams.message': self.request.localizer.translate(self.view.success_message),
+            '@myams.events': [
+                get_json_table_row_refresh_event(target, self.request,
+                                                 IFormFieldsTable, self.context)
             ]
         }
 
@@ -263,8 +263,9 @@ class FormFieldCloneFormRenderer(ContextRequestViewAdapter):
             return None
         target = get_parent(self.context, IFormFieldContainerTarget)
         return {
-            'callbacks': [
-                get_json_table_row_add_callback(target, self.request,
-                                                IFormFieldsTable, changes)
+            'status': 'success',
+            '@myams.events': [
+                get_json_table_row_add_event(target, self.request,
+                                             IFormFieldsTable, changes)
             ]
         }

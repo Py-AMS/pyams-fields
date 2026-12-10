@@ -15,8 +15,6 @@
 Management interface components for captcha support.
 """
 
-__docformat__ = 'restructuredtext'
-
 from pyramid.events import subscriber
 from zope.interface import Invalid
 
@@ -28,7 +26,6 @@ from pyams_utils.adapter import adapter_config
 from pyams_zmi.form import FormGroupChecker
 from pyams_zmi.interfaces import IAdminLayer
 from pyams_zmi.interfaces.form import IPropertiesEditForm
-
 
 __docformat__ = 'restructuredtext'
 

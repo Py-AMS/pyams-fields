@@ -22,6 +22,7 @@ from pyams_fields.interfaces import IFormHandlersInfo, IFormHandlersTarget
 from pyams_form.field import Fields
 from pyams_form.interfaces.form import IAJAXFormRenderer, IGroup
 from pyams_utils.adapter import ContextRequestViewAdapter, adapter_config
+from pyams_utils.url import absolute_url
 from pyams_zmi.form import FormGroupSwitcher
 from pyams_zmi.interfaces import IAdminLayer
 from pyams_zmi.interfaces.form import IPropertiesEditForm
@@ -64,5 +65,12 @@ class FormHandlersEditFormRenderer(ContextRequestViewAdapter):
                 ('handlers' not in changes.get(IFormHandlersInfo, ())):
             return None
         return {
-            'status': 'redirect'
+            'status': 'success',
+            '@myams.message': self.request.localizer.translate(self.view.success_message),
+            '@myams.events': [
+                {
+                    'type': 'layout:reload',
+                    'payload': {}
+                }
+            ]
         }
