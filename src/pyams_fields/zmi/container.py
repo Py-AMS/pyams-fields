@@ -158,7 +158,10 @@ class AssociationsTrashColumn(TrashColumn):
              renderer='json')
 def delete_form_field(request):
     """Delete form field"""
-    return delete_container_element(request)
+    return delete_container_element(request,
+                                    container_factory=IFormFieldContainer,
+                                    table_factory=IFormFieldsTable,
+                                    parent_intf=IFormFieldContainerTarget)
 
 
 @pagelet_config(name='form-fields.html',

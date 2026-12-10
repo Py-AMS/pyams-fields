@@ -76,6 +76,8 @@ class FormFieldAddForm(AdminModalAddForm):
     def __new__(cls, context, request):
         checker = IViewContextPermissionChecker(context, None)
         if checker is not None:
+            if not hasattr(request, 'context'):
+                request.context = context
             permission = checker.edit_permission
             if permission and not request.has_permission(permission, context=context):
                 return None
